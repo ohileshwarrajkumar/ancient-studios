@@ -35,7 +35,7 @@ footer{padding:40px 28px;border-top:2px solid var(--gold);text-align:center}
 .timeline{border-left:3px solid var(--gold);padding-left:20px}.timeline p{margin:18px 0}
 @media(max-width:820px){nav{transform:translateX(-100%)}nav.open{transform:none}main{margin:0}#burger{display:block}.hero{padding:24px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style></head><body>
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}.card{animation:fadeUp .6s ease both}.card:hover{transform:translateY(-6px) scale(1.02);transition:.3s}button{transition:.25s}button:hover{transform:scale(1.05)}</style></head><body>
 <canvas id="particles"></canvas>
 <div id="intro"><video id="introVid" autoplay muted loop playsinline src="https://kaala-rajiyam.netlify.app/hero.mp4"></video><div class="box">
 <p class="gold">ANCIENT STUDIOS PRESENTS</p><h1>ANCIENT<br>STUDIOS</h1><p><i>Every Frame Creates an Emotion.</i></p>
@@ -156,8 +156,8 @@ var NAV=[["home","🏠 Home"],["movies","🎬 Movies"],["series","📺 Series"],
 document.getElementById('navLinks').innerHTML=NAV.map(function(n){return '<a data-v="'+n[0]+'" onclick="show(\''+n[0]+'\')">'+n[1]+'</a>'}).join('');
 function show(v){document.querySelectorAll('.view').forEach(function(e){e.classList.remove('on')});var el=document.getElementById('v-'+v);if(el)el.classList.add('on');document.querySelectorAll('nav a').forEach(function(a){a.classList.toggle('on',a.dataset.v===v)});document.querySelector('nav').classList.remove('open');window.scrollTo(0,0);if(v==='watchlist')renderWatch();if(v==='admin')renderAdmin();if(v==='news')renderNews()}
 var BOOKS=[
-{t:"KAALA RAJIYAM — The Buried Kingdom",g:"Graphic Novel • Book 1",s:"Released",img:B+"cover.jpg",pdf:B+"kaala-rajiyam-comic.pdf",d:"Cover + 80 pages. Ravindran investigates, Rudhran the feared king, Mayasuran the mastermind."},
-{t:"RUDHRAN — The Birth of a King",g:"Graphic Novel • Book 2 Origin",s:"🔒 Locked • Release: 01-01-2027",locked:1,img:B+"rudhran-cover.jpg",pdf:B+"rudhran-birth-of-a-king.pdf",d:"Cover + 100 pages. His love was his strength. His loss became his fire."},
+{t:"KAALA RAJIYAM — The Buried Kingdom",g:"Comic • Book 1",s:"Released",img:B+"cover.jpg",pdf:B+"kaala-rajiyam-comic.pdf",d:"Cover + 80 pages. Ravindran investigates, Rudhran the feared king, Mayasuran the mastermind."},
+{t:"RUDHRAN — The Birth of a King",g:"Comic • Book 2 Origin",s:"🔒 Locked • Release: 01-01-2027",locked:1,img:B+"rudhran-cover.jpg",pdf:B+"rudhran-birth-of-a-king.pdf",d:"Cover + 100 pages. His love was his strength. His loss became his fire."},
 {t:"KAALA RAJIYAM — Part 2",g:"Cinematic Universe",s:"In Development",img:B+"sample2.jpg",pdf:"",d:"The empire strikes back. Official details editable by admin."},
 {t:"AGNIYAN — The Living Fire",g:"Superhero Universe",s:"In Development",img:B+"characters.png",pdf:"",d:"Original Indian superhero. Fire is not his power — it is his curse."}];
 var CHARS=[
@@ -172,7 +172,7 @@ var CHARS=[
 ["Muthuvel Pandian","Retired jailer. He knows what happened in 1998."],
 ["Devaraj","The Sweet King. Rich, smiling, dangerous. He waits for Part 2."]];
 function card(b){return '<div class="card"><img src="'+b.img+'" alt=""><div><h3>'+b.t+'</h3><p>'+b.g+'<br><span class="gold">'+b.s+'</span></p><p>'+b.d+'</p>'+((b.locked&&!(localStorage.getItem('as_sub_expiry')&&Date.now()<+localStorage.getItem('as_sub_expiry')))?'<button class="btn" onclick="unlockRudhran()">🔓 Unlock Now • Pay ₹20</button>':b.pdf?'<button class="btn" onclick="openComic(\''+b.t.replace(/'/g,"")+'\',\''+b.pdf+'\')">📖 Read Now</button>':'<button class="btn btn2" onclick="show(\'upcoming\')">Coming Soon</button>')+'<button class="btn btn2" onclick="addWatch(\''+b.t.replace(/'/g,"")+'\')">⭐ Watchlist</button></div></div>'}
-var rows=[["Featured Productions",BOOKS],["Ancient Studios Originals",BOOKS.slice(0,2)],["KAALA RAJIYAM Universe",BOOKS.slice(0,3)],["Upcoming Movies",BOOKS.slice(2)],["Original Comics",BOOKS.slice(0,2)],["Superhero Universe",BOOKS.slice(4)],["Latest Trailers",BOOKS.slice(0,1)],["Continue Watching",BOOKS.slice(0,2)]];
+var rows=[["Featured Productions",BOOKS],["Ancient Studios Originals",BOOKS.slice(0,2)],["KAALA RAJIYAM Universe",BOOKS.slice(0,3)],["Upcoming Movies",BOOKS.slice(2)],["Comics",BOOKS.slice(0,2)],["Superhero Universe",BOOKS.slice(4)],["Latest Trailers",BOOKS.slice(0,1)],["Continue Watching",BOOKS.slice(0,2)]];
 document.getElementById('homeRows').innerHTML=rows.map(function(r){return '<section><h2 class="sec">'+r[0]+'</h2><div class="row">'+r[1].map(card).join('')+'</div></section>'}).join('')
 +'<section><h2 class="sec">Popular Characters</h2><div class="row">'+CHARS.map(function(c,i){return '<div class="card"><img src="'+B+'characters.png"><div><h3>'+c[0]+'</h3><button class="btn" onclick="openChar('+i+')">Profile</button></div></div>'}).join('')+'</div></section>';
 document.getElementById('movieGrid').innerHTML=BOOKS.map(card).join('');
