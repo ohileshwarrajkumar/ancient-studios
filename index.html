@@ -75,7 +75,7 @@ footer{padding:40px 28px;border-top:2px solid var(--gold);text-align:center}
 <p><b>Origin</b> — Rudhran: The Birth of a King. A son, a lover, a husband, a devotee of Shiva.</p>
 <p><b>Book 1</b> — The Buried Kingdom. The investigator enters the mining empire.</p>
 <p><b>Interval</b> — The prisoner-tag reveal changes everything.</p>
-<p><b>Future</b> — Part 2 &amp; Part 3 in development. Devaraj waits in the shadows.</p></div>
+<p><b>Future</b> — Part 2 in development. Devaraj waits in the shadows.</p></div>
 <h3 class="gold">Locations &amp; Mysteries</h3><p>Karungadu mining village • Kerala–Tamil Nadu border • The old prison • Who buried the kingdom, and why?</p>
 <button class="btn" onclick="show('comics')">Read the Comics</button><button class="btn btn2" onclick="show('characters')">Meet Characters</button>
 </section></div>
@@ -159,7 +159,6 @@ var BOOKS=[
 {t:"KAALA RAJIYAM — The Buried Kingdom",g:"Graphic Novel • Book 1",s:"Released",img:B+"cover.jpg",pdf:B+"kaala-rajiyam-comic.pdf",d:"Cover + 80 pages. Ravindran investigates, Rudhran the feared king, Mayasuran the mastermind."},
 {t:"RUDHRAN — The Birth of a King",g:"Graphic Novel • Book 2 Origin",s:"Released",img:B+"rudhran-cover.jpg",pdf:B+"rudhran-birth-of-a-king.pdf",d:"Cover + 100 pages. His love was his strength. His loss became his fire."},
 {t:"KAALA RAJIYAM — Part 2",g:"Cinematic Universe",s:"In Development",img:B+"sample2.jpg",pdf:"",d:"The empire strikes back. Official details editable by admin."},
-{t:"KAALA RAJIYAM — Part 3",g:"Cinematic Universe",s:"In Development",img:B+"sample.jpg",pdf:"",d:"The final chapter of the trilogy. Coming soon."},
 {t:"AGNIYAN — The Living Fire",g:"Superhero Universe",s:"In Development",img:B+"characters.png",pdf:"",d:"Original Indian superhero. Fire is not his power — it is his curse."}];
 var CHARS=[
 ["Rudhran","Feared king of the mining empire. Black kurta, scar, eagle ring. Villain to protector."],
@@ -173,13 +172,13 @@ var CHARS=[
 ["Muthuvel Pandian","Retired jailer. He knows what happened in 1998."],
 ["Devaraj","The Sweet King. Rich, smiling, dangerous. He waits for Part 2."]];
 function card(b){return '<div class="card"><img src="'+b.img+'" alt=""><div><h3>'+b.t+'</h3><p>'+b.g+'<br><span class="gold">'+b.s+'</span></p><p>'+b.d+'</p>'+(b.pdf?'<button class="btn" onclick="openComic(\''+b.t.replace(/'/g,"")+'\',\''+b.pdf+'\')">📖 Read Now</button>':'<button class="btn btn2" onclick="show(\'upcoming\')">Coming Soon</button>')+'<button class="btn btn2" onclick="addWatch(\''+b.t.replace(/'/g,"")+'\')">⭐ Watchlist</button></div></div>'}
-var rows=[["Featured Productions",BOOKS],["Ancient Studios Originals",BOOKS.slice(0,2)],["KAALA RAJIYAM Universe",BOOKS.slice(0,4)],["Upcoming Movies",BOOKS.slice(2)],["Original Comics",BOOKS.slice(0,2)],["Superhero Universe",BOOKS.slice(4)],["Latest Trailers",BOOKS.slice(0,1)],["Continue Watching",BOOKS.slice(0,2)]];
+var rows=[["Featured Productions",BOOKS],["Ancient Studios Originals",BOOKS.slice(0,2)],["KAALA RAJIYAM Universe",BOOKS.slice(0,3)],["Upcoming Movies",BOOKS.slice(2)],["Original Comics",BOOKS.slice(0,2)],["Superhero Universe",BOOKS.slice(4)],["Latest Trailers",BOOKS.slice(0,1)],["Continue Watching",BOOKS.slice(0,2)]];
 document.getElementById('homeRows').innerHTML=rows.map(function(r){return '<section><h2 class="sec">'+r[0]+'</h2><div class="row">'+r[1].map(card).join('')+'</div></section>'}).join('')
 +'<section><h2 class="sec">Popular Characters</h2><div class="row">'+CHARS.map(function(c,i){return '<div class="card"><img src="'+B+'characters.png"><div><h3>'+c[0]+'</h3><button class="btn" onclick="openChar('+i+')">Profile</button></div></div>'}).join('')+'</div></section>';
 document.getElementById('movieGrid').innerHTML=BOOKS.map(card).join('');
 document.getElementById('seriesGrid').innerHTML=card(BOOKS[2])+card(BOOKS[4]);
 document.getElementById('comicGrid').innerHTML=BOOKS.map(card).join('');
-document.getElementById('trilogy').innerHTML=BOOKS.slice(0,4).map(card).join('');
+document.getElementById('trilogy').innerHTML=BOOKS.slice(0,3).map(card).join('');
 document.getElementById('upGrid').innerHTML=BOOKS.slice(2).map(card).join('');
 document.getElementById('charGrid').innerHTML=CHARS.map(function(c,i){return '<div class="card"><img src="'+B+'characters.png"><div><h3>'+c[0]+'</h3><p>'+c[1]+'</p><button class="btn" onclick="openChar('+i+')">Full Profile</button></div></div>'}).join('');
 document.getElementById('galGrid').innerHTML=["cover.jpg","rudhran-cover.jpg","characters.png","sample.jpg","sample2.jpg"].map(function(f){return '<div class="card"><img src="'+B+f+'"><div><h3>'+f+'</h3></div></div>'}).join('');
