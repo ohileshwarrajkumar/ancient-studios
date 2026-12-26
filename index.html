@@ -200,8 +200,8 @@ function login(){var e=authEmail.value.trim().toLowerCase(),u=users();if(!u[e]||
 function logout(){localStorage.removeItem('kr_session');showAuth()}
 function showAuth(){var e=localStorage.getItem('kr_session'),u=users();authBox.style.display=e?'none':'block';userBox.style.display=e?'block':'none';if(e&&u[e])welcome.textContent='Vanakkam, '+u[e].n+' 👑';authMini.innerHTML=e?'<p class="gold">👑 '+(u[e]?u[e].n:e)+'</p>':'<p>Login pannina PDF paakkalam</p>'}
 showAuth();
-function unlockRudhran(){document.getElementById('modalBody').innerHTML='<h2 class="gold">🔒 RUDHRAN — The Birth of a King</h2><p><b>Release Date: 01-01-2027</b></p><p>Early unlock panna ₹20 pay pannunga.</p><button class="btn" onclick="payRudhran()">💳 Pay ₹20 & Unlock</button>';document.getElementById('modal').classList.add('on')}
-function payRudhran(){alert('₹20 payment mudinja apram unlock aagum. UPI ID set panna owner kitta sollunga.');localStorage.setItem('rudhran_unlocked','1');closeModal();location.reload()}
+function unlockRudhran(){document.getElementById('modalBody').innerHTML='<h2 class="gold">🔒 RUDHRAN — The Birth of a King</h2><p><b>Release Date: 01-01-2027</b></p><p>Early unlock panna ₹20 pay pannunga.</p><img src="https://kaala-rajiyam.netlify.app/qr.jpg" style="width:260px;border-radius:16px;display:block;margin:auto"><p>UPI ID: ohileshwardirector@okicici</p><a class="btn" href="upi://pay?pa=ohileshwardirector@okicici&pn=Ohileshwar%20Director&am=20&cu=INR&tn=Rudhran%20Unlock">💳 Pay ₹20 in UPI App</a><br><br><button class="btn" onclick="payRudhran()">✅ Payment Mudinjiduchu, Unlock Pannu</button>';document.getElementById('modal').classList.add('on')}
+function payRudhran(){alert('Unlock aayiduchu 👑');localStorage.setItem('rudhran_unlocked','1');closeModal();location.reload()}
 /* reader */
 var page=1,curPdf='';
 function openComic(t,pdf){if(!localStorage.getItem('kr_session')){alert('PDF paakka first Login pannunga 🔐');show('home');return}curPdf=pdf;page=parseInt(localStorage.getItem('read_'+t)||'1');readerTitle.textContent=t;readerFrame.src=pdf+'#page='+page;pageInfo.textContent='Page '+page+' • Progress saved';show('reader')}
