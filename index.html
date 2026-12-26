@@ -49,7 +49,7 @@ footer{padding:40px 28px;border-top:2px solid var(--gold);text-align:center}
 <input id="searchBox" placeholder="🔍 Search movies, comics, characters…" oninput="doSearch(this.value)">
 <div id="authMini"></div></nav>
 
-<main>
+<main><div id="loginGate" style="display:none;min-height:100vh;padding:40px 20px"><h1 class="gold">ANCIENT STUDIOS</h1><p>Every Frame Creates an Emotion</p><h2>🔐 Login / Sign Up</h2><div style="max-width:520px"><input id="gName" placeholder="Name"><input id="gEmail" placeholder="Email"><input id="gPass" type="password" placeholder="Password"><button class="btn" onclick="gateSignup()">Sign Up</button><button class="btn btn2" onclick="gateLogin()">Login</button><p id="gMsg"></p></div></div><div id="siteContent">
 <!-- HOME -->
 <div class="view on" id="v-home">
 <header class="hero" id="heroBox"><div><p class="gold"><b>THE OFFICIAL UNIVERSE</b></p>
@@ -145,7 +145,7 @@ footer{padding:40px 28px;border-top:2px solid var(--gold);text-align:center}
 <p><a href="#" onclick="show('home');return false">Home</a> • <a href="#" onclick="show('about');return false">About the Founder</a> • <a href="#" onclick="show('contact');return false">Contact</a> • Privacy Policy • Terms of Use</p>
 <p class="gold"><b>👀 Website Visitors</b><br><img src="https://hits.sh/kaala-rajiyam.netlify.app.svg?style=flat-square&label=visitors&color=D4AF37" alt="Visitors"></p>
 <p>© ANCIENT STUDIOS — Written &amp; Directed by Ohileshwar Rajkumar</p></footer>
-</main>
+</div></main>
 
 <div class="modal" id="modal"><div class="inner"><button class="btn btn2" onclick="closeModal()">✕ Close</button><div id="modalBody"></div></div></div>
 <form name="visitor-login" data-netlify="true" hidden><input name="name"><input name="email"></form>
@@ -198,7 +198,9 @@ function report(n,e){fetch('/',{method:'POST',headers:{'Content-Type':'applicati
 function signup(){var n=authName.value.trim(),e=authEmail.value.trim().toLowerCase(),p=authPass.value;if(!n||!e||!p)return authMsg.textContent='Ellame fill pannunga';var u=users();if(u[e])return authMsg.textContent='Indha email already irukku, Login pannunga';u[e]={n:n,p:p};localStorage.setItem('kr_users',JSON.stringify(u));localStorage.setItem('kr_session',e);report(n,e);showAuth()}
 function login(){var e=authEmail.value.trim().toLowerCase(),u=users();if(!u[e]||u[e].p!==authPass.value)return authMsg.textContent='Email / password wrong';localStorage.setItem('kr_session',e);report(u[e].n,e);showAuth()}
 function logout(){localStorage.removeItem('kr_session');localStorage.removeItem('as_subscription');localStorage.removeItem('as_sub_expiry');localStorage.removeItem('as_watch');sessionStorage.removeItem('rudhran_verified');sessionStorage.removeItem('rudhran_code');showAuth();alert('Logout aayiduchu. User data erase panniten.')}
-function showAuth(){var e=localStorage.getItem('kr_session'),u=users();authBox.style.display=e?'none':'block';userBox.style.display=e?'block':'none';if(e&&u[e])welcome.textContent='Vanakkam, '+u[e].n+' 👑';authMini.innerHTML=e?'<p class="gold">👑 '+(u[e]?u[e].n:e)+'</p>':'<p>Login pannina PDF paakkalam</p>'}
+function gateSignup(){authName.value=gName.value;authEmail.value=gEmail.value;authPass.value=gPass.value;signup()}
+function gateLogin(){authEmail.value=gEmail.value;authPass.value=gPass.value;login()}
+function showAuth(){var _e=localStorage.getItem('kr_session');loginGate.style.display=_e?'none':'block';siteContent.style.display=_e?'block':'none';document.querySelector('nav').style.display=_e?'':'none';var e=localStorage.getItem('kr_session'),u=users();authBox.style.display=e?'none':'block';userBox.style.display=e?'block':'none';if(e&&u[e])welcome.textContent='Vanakkam, '+u[e].n+' 👑';authMini.innerHTML=e?'<p class="gold">👑 '+(u[e]?u[e].n:e)+'</p>':'<p>Login pannina PDF paakkalam</p>'}
 showAuth();
 function showPremium(){var exp=+localStorage.getItem('as_sub_expiry');if(exp&&Date.now()<exp){authMini.innerHTML='<p style="color:#FFD700;font-weight:bold">👑 PREMIUM MEMBER ✨</p>';document.body.style.background='linear-gradient(180deg,#1a1400,#050505)'} }
 setTimeout(showPremium,500);
