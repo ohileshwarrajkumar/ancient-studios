@@ -1,30 +1,32 @@
-# Ancient Studios — KAALA RAJIYAM Comics Release Website
+# ANCIENT STUDIOS — OTT, Comics & Interactive Entertainment Platform
+**Every Frame Creates an Emotion.** Founder: **Ohileshwar Rajkumar**
 
-Official comics release site for **KAALA RAJIYAM** by Ohileshwar Rajkumar, produced by Ancient Studios.
-"Every kingdom is built on a secret."
+Next.js (TypeScript) + Tailwind + Three.js/React Three Fiber + GSAP + Framer Motion + Lucide,
+Supabase (Auth/Postgres/Realtime/private Storage), Razorpay Standard Checkout, HLS-ready player, PWA.
+
+## Run locally
+```bash
+npm install
+cp .env.example .env.local   # fill Supabase + Razorpay TEST keys (see SETUP.md)
+npm run dev                  # http://localhost:3000  (login-first)
+npm test                     # logic tests
+npm run build
+```
+Without keys the login page honestly shows **Setup required** and offers a clearly-labelled
+**Local Preview** (UI browsing only — no fake accounts, payments, views or ratings).
 
 ## What's inside
-- Hero: KAALA RAJIYAM, Read the Books / Meet the Characters
-- Book 1: The Buried Kingdom (cover + 80 pages PDF)
-- Book 2: Rudhran — The Birth of a King (cover + 100 pages PDF)
-- Characters: Rudhran, Ravindran, Mayasuran, Meenakshi, Thirumoorthi, Devaraj + character sheet & sample pages
-- Login / Sign Up — PDF read/download only after login
-- Visitors counter (footer)
-- `visitor-login` form: on Netlify, login name + email are saved under **Manage → Forms → visitor-login** (enable form detection, then redeploy)
+- Login-first cinematic auth (email/password, Google, register + verification, forgot password, remember me, show/hide)
+- 8s 3D intro (`/videos/ancient-studios-intro.mp4`) with Enter/Sound/Skip, once per session
+- OTT dashboard: hover sidebar, mobile bottom nav, hero carousel, all 18 collections in order, About Founder last
+- This Week (Mon–Sun IST), Coming Soon (countdowns/status/Remind Me), Kaala Rajiyam + Superhero universes, characters
+- Movies/Series + HLS player (resume, speed, PiP, subtitles, ±10s), Stories (Tamil/English, dark/sepia), Comics + 3D reader
+- Quiz/games under comics (server-validated, XP, badges, leaderboards), subscription plans ₹0/₹19/₹59/₹499/₹1,499
+- Secure Razorpay flow (server order → checkout → signature verify → payment re-fetch → DB transaction; webhook idempotent)
+- Profile + membership badges/expiry, notifications (Realtime), `/admin` analytics + 7-step release wizard
+- `supabase/migrations/` — all 34 tables, RLS, activation RPC, seed plans/projects (drafts), private storage policies
 
-## Release on GitHub Pages
-1. Create a GitHub repo, e.g. `ancient-studios` (Public).
-2. Upload all files in this folder to the repo root (`index.html` must be at root).
-   Note: PDFs are ~11 MB and ~13 MB — under GitHub's 100 MB file limit, fine.
-3. Repo → **Settings → Pages** → Source: **Deploy from a branch** → Branch: `main`, folder `/ (root)` → Save.
-4. Site goes live at `https://<your-username>.github.io/ancient-studios/`
+Book order is deliberate: **Book 1 THE BURIED KINGDOM** (Rudhran like a villain) → **Book 2 RUDHRAN – THE BIRTH OF A KING**.
+No premium PDF is in this repo; premium files go to private Supabase Storage with signed URLs.
 
-## Or release on Netlify (recommended for visitor names)
-Drag this folder/ZIP into Netlify Drop, or deploy to the existing `kaala-rajiyam` site.
-Then: project → **Manage → Forms → Turn on form detection** → redeploy once.
-Visitor login names/emails then appear under Forms → `visitor-login`.
-
-Note: GitHub Pages cannot collect form submissions — on GitHub, login still gates the PDF on the visitor's own device, but names are not saved. Use Netlify if you want the visitor name list.
-
-## New comic release
-Add the new cover + PDF to this folder, copy a `<article class="book">…</article>` block in `index.html`, update title/cover/PDF name, then push/deploy again.
+See **SETUP.md**, **docs/RAZORPAY.md**, **docs/ADMIN.md**, **docs/PRODUCTION_CHECKLIST.md**.

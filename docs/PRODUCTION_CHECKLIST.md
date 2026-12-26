@@ -1,0 +1,12 @@
+# Production readiness checklist
+- [ ] Supabase project + both migrations run; RLS verified with a second test user
+- [ ] Google OAuth + email verification + password reset tested end-to-end
+- [ ] Admin role granted; MFA enabled; /admin blocked for normal users (test!)
+- [ ] Razorpay TEST payment full flow + webhook delivery + duplicate webhook replay
+- [ ] Premium comic/movie blocked for free user, unlocked after payment, locked again after expiry (test with weekly plan date edit)
+- [ ] Premium files only in private bucket; signed URL expiry short; no premium PDF in git
+- [ ] Cron hitting /api/cron/publish-scheduled with CRON_SECRET
+- [ ] Env vars set in Vercel (no secrets in repo); custom domain + HTTPS
+- [ ] Live Razorpay keys + live webhook ONLY after all above pass
+- [ ] DB backups enabled in Supabase; error monitoring (e.g. Sentry) added
+- [ ] Mobile check: bottom nav, reader swipe, player controls

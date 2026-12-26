@@ -1,0 +1,3 @@
+import {SectionTitle} from '@/components/ui';
+export default function Page(){return (<div><SectionTitle>Privacy Policy</SectionTitle>
+ <div className="glass mx-auto max-w-3xl rounded-2xl p-6 leading-relaxed text-zinc-200 sm:p-10">We collect only what is needed to run your account: email, profile name, subscription and payment status (via Razorpay — we never store card numbers, CVV or UPI PIN), watch/read progress, quiz scores and notifications. Data is stored in Supabase (PostgreSQL) with Row Level Security. We do not sell personal data. You may request export or deletion via the Contact page.</div></div>);}
